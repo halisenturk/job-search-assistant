@@ -1,0 +1,59 @@
+# Example configuration for a fictional person. Copy it with `jobs.py init`, then edit ~/job-search/config.toml.
+
+[search]
+country = "gb"                      # Adzuna country code: gb, us, fr, de, nl, ca, au, ...
+location = "Leeds"
+radius_km = 30
+max_age_days = 30
+queries = [
+  "junior data analyst",
+  "reporting analyst",
+  "business intelligence analyst",
+]
+
+[ranking]
+# These employers come first when the score is good (matched in the company name or the job title).
+preferred_employers = ["university", "council", "library"]
+
+[matching]
+# Different names of one employer. The first name is only a label.
+aliases = [["Example City Council", "ECC"]]
+# Labels that are not a real employer (job boards, "confidential company", ...).
+generic_employers = ["Confidential company"]
+# Town and region names to ignore when comparing titles and companies.
+places = ["Bradford", "Yorkshire"]
+
+[today]
+tasks = 3                           # how many tasks `today` shows
+min_score = 40                      # below: stored, not shown
+good_score = 60
+urgent_days = 7                     # a deadline this close moves a posting up inside its group
+followups_per_day = 1               # follow-ups never bury new postings
+
+[followups]
+first_after_days = 7
+second_after_days = 7
+give_up_after_days = 10
+after_interview_days = 7
+
+# ── Sources ── keys go into the private .env file next to this one, never in here.
+
+[sources.adzuna]                    # official API, free key: https://developer.adzuna.com
+enabled = true
+
+[sources.jooble]                    # official API, free key: https://jooble.org/api/about
+enabled = false
+
+[sources.email]                     # your own job-alert mails, read-only over IMAP
+enabled = false
+host = "imap.gmail.com"
+folder = "INBOX"
+days = 7
+alert_senders = ["jobalerts-noreply@linkedin.com", "indeed.com"]     # any part of the sender address
+reply_subjects = ["your application", "interview", "application received"]
+
+[sources.jobspy]                    # third-party scraper. Read "Site terms" in the README before enabling it.
+enabled = false
+sites = ["indeed"]
+country_indeed = "uk"
+results_per_query = 30

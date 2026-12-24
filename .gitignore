@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Personal data never belongs in this repository
+.env
+config.toml
+profile.md
+*.db
+*.db-*
+backups/

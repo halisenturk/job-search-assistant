@@ -1,0 +1,12 @@
+{
+  "name": "job-search-assistant",
+  "description": "A personal job search assistant for Claude Code",
+  "owner": { "name": "Halis Senturk" },
+  "plugins": [
+    {
+      "name": "job-search-assistant",
+      "source": "./",
+      "description": "Collect, de-duplicate, score and track job postings. Local data, never applies for you."
+    }
+  ]
+}
