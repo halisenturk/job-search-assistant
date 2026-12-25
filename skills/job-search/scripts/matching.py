@@ -15,6 +15,11 @@ TRACKING = re.compile(r"^(utm_.*|trk.*|tracking.*|gclid|fbclid|msclkid|mc_cid|mc
 JOB_LINKS = [  # (pattern, clean link) for sites that wrap the same posting in many links
     (re.compile(r"linkedin\.com/(?:comm/)?jobs/view/(?:[^/?#]*-)?(\d{6,})", re.I), "https://www.linkedin.com/jobs/view/{}"),
     (re.compile(r"https?://((?:[a-z-]+\.)?indeed\.[a-z.]+)/.*?[?&]jk=([0-9a-f]+)", re.I), "https://{}/viewjob?jk={}"),
+    # French public service: the site uses '<title>-reference-<number>', its alert mails only '<number>'. No re.I: a lower-case address is a title.
+    (re.compile(r"choisirleservicepublic\.gouv\.fr/offre-emploi/(?:[^/?#]*-reference-)([A-Za-z0-9_.-]*\d{4}[A-Za-z0-9_.-]*)"),
+     "https://choisirleservicepublic.gouv.fr/offre-emploi/{}/"),
+    (re.compile(r"choisirleservicepublic\.gouv\.fr/offre-emploi/([A-Z0-9_.-]*\d{4}[A-Z0-9_.-]*)/?(?:[?#]|$)"),
+     "https://choisirleservicepublic.gouv.fr/offre-emploi/{}/"),
 ]
 GENDER = re.compile(r"\(?\b(?:[hfmwdx](?:\s?[/|]\s?[hfmwdx]){1,3}|all genders)\b\)?", re.I)
 STOP = set("a an the and or of for in on at to with de des du la le les et en der die das und fur fuer job offer role position "

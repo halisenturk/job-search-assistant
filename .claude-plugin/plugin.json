@@ -1,6 +1,6 @@
 {
   "name": "job-search-assistant",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal job search assistant: collects postings, merges copies, scores them against your own profile, shows a short daily list and tracks applications. Local data, never applies for you.",
   "author": { "name": "Halis Senturk" },
   "license": "MIT",

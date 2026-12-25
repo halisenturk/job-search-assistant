@@ -49,6 +49,11 @@ class Matching(unittest.TestCase):
     def test_clean_url(self):
         self.assertEqual(clean_url("https://www.linkedin.com/comm/jobs/view/data-analyst-4502508167/?trackingId=x"),
                          "https://www.linkedin.com/jobs/view/4502508167")
+        public = "https://choisirleservicepublic.gouv.fr/offre-emploi/"      # the same posting on the site and in an alert mail
+        for ref in ("2026-1234567", "ABC_2026-12345", "XYZ_AB012CDE-123456"):
+            self.assertEqual(clean_url(f"{public}{ref}/?tracking=1&idOrigine=5"), clean_url(f"{public}data-analyst-hf-reference-{ref}/"))
+        self.assertNotEqual(clean_url(public + "2026-1234567/"), clean_url(public + "2026-1234568/"))
+        self.assertEqual(clean_url(public + "analyst-post-12345/"), public + "analyst-post-12345")      # a title, not a reference
         self.assertEqual(clean_url("https://uk.indeed.com/rc/clk?from=a&jk=ab12cd34"), "https://uk.indeed.com/viewjob?jk=ab12cd34")
         self.assertEqual(clean_url("https://Jobs.example.org/view/?ref=123&utm_source=mail"), "https://jobs.example.org/view?ref=123")
         self.assertNotEqual(clean_url("https://a.example/job?id=1"), clean_url("https://a.example/job?id=2"))
